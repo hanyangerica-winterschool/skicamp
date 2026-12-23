@@ -1,2 +1,71 @@
-# skicamp
-2026 hews 스키캠프 설문조사
+# HEWS Ski Camp Survey
+
+React + JSX + Vite로 만든 영어·중국어 병기 스키캠프 설문입니다. 첨부된 네 번째 캐릭터 원본은 `public/images/mascot.png`에 포함되어 있습니다.
+
+## 실행
+
+Node.js 22 이상에서 실행합니다.
+
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
+
+브라우저에서 터미널에 표시된 주소(기본 `http://localhost:5173`)를 엽니다. 환경변수가 없어도 디자인과 입력 화면을 미리 볼 수 있습니다. DB를 연결하기 전에는 제출 버튼이 비활성화되며 저장 성공으로 표시하지 않습니다.
+
+## Supabase 연결
+
+1. Supabase 프로젝트의 **SQL Editor**에서 [`supabase/schema.sql`](supabase/schema.sql) 전체를 실행합니다.
+2. 프로젝트의 **Connect / Settings → API Keys**에서 프로젝트 URL과 publishable key를 확인합니다.
+3. `.env`를 채웁니다.
+
+```dotenv
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
+
+4. 실행 중인 개발 서버를 재시작합니다.
+5. 테스트 응답을 제출한 뒤 Supabase **Table Editor → ski_camp_responses**에서 확인합니다. 실제 참가자의 응답을 임의로 테스트 데이터로 사용하지 마세요.
+
+기존 프로젝트의 legacy anon key도 사용할 수 있으며, 코드에서는 `VITE_SUPABASE_ANON_KEY`도 지원합니다. `VITE_` 환경변수는 브라우저에 공개되므로 **secret / service_role key, DB 비밀번호를 넣으면 안 됩니다**. `.env`는 Git에서 제외되어 있습니다.
+
+공식 문서: [Supabase API 키](https://supabase.com/docs/guides/getting-started/api-keys), [React 연결](https://supabase.com/docs/guides/getting-started/tutorials/with-react).
+
+## 설문 및 일정
+
+- 필수 항목: ERICA 학번, 이메일, 여권과 동일한 영문 이름, 소속 대학(영문), 스키 수준.
+- 스키 수준: Beginner / 初级, Intermediate / 中级, Advanced / 高级 중 하나.
+- 개인정보 수집·이용 동의 후 제출합니다.
+- 행사: **2027년 1월 23일(토), 휘닉스파크(Phoenix Park)**. 프로그램 표기는 기존 저장소에 맞춰 **2026 HEWS**를 사용합니다.
+- 일정: 08:30–10:00 도착·대여, 10:00–12:00 오전 강습, 12:00–13:30 점심·휴식, 13:30–15:30 오후 리프트 강습, 15:30–16:30 장비 반납·출발 준비, 17:00 스키장 출발.
+- 하계 설문 예시의 6월 18일 학번 조회 문구는 겨울 행사와 무관하여 제외했습니다. 사진의 불명확한 수기 메모는 반영하지 않았습니다.
+
+## 데이터와 권한
+
+`ski_camp_responses`에 응답과 서버 생성 시각을 저장합니다. 학번은 문자열로 저장하여 앞자리 0을 보존하며 영문자는 대문자로 정규화합니다. 같은 행사 날짜·학번 조합은 DB unique 제약으로 중복 제출을 차단합니다.
+
+RLS를 활성화하고 `anon` / `authenticated`에는 응답 필드의 INSERT 권한만 부여합니다. 방문자에게 SELECT·UPDATE·DELETE 권한을 주지 않으며, 응답 조회·수정·CSV 내보내기는 관리자 Supabase Dashboard에서 수행합니다. 클라이언트 검증 외에 DB에서도 필수 값, 길이, 스키 수준, 동의를 검증합니다. 이 공개 설문은 학번 소유자를 인증하지 않으므로, 인증된 학생만 제출해야 한다면 별도의 학교 로그인 또는 초대 검증이 필요합니다.
+
+## 검증 및 빌드
+
+```bash
+npm test
+npx playwright install chromium
+npm run test:e2e
+npm run build
+npm run preview
+```
+
+E2E 테스트는 Playwright Chromium을 사용합니다. 이미 설치된 Chromium을 사용하려면 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`에 실행 파일 경로를 지정할 수 있습니다. 테스트용 개발 서버의 Supabase 요청은 모의 응답으로 처리하므로 실제 DB에 테스트 정보를 저장하지 않습니다. 실제 Supabase 연결 검증은 환경변수 입력과 SQL 실행 후 진행해야 합니다.
+
+## 주요 파일
+
+- `src/App.jsx`: 설문, 일정, 원본 캐릭터, 제출 상태 UI
+- `src/styles.css`: 반응형 겨울 테마, 키보드 포커스, 모션 최소화
+- `src/lib/survey.js`: 검증, 정규화, 저장
+- `src/lib/supabase.js`: 환경변수 기반 클라이언트
+- `supabase/schema.sql`: 테이블, 제약, RLS, 권한
+- `.env.example`: 환경변수 템플릿
+
+글꼴은 Google Fonts에서 가져오며 네트워크가 없어도 시스템 대체 글꼴로 표시됩니다. 캐릭터 이미지는 외부 링크 없이 프로젝트에서 직접 제공합니다.
