@@ -1668,6 +1668,65 @@ footer > span:last-child {
     font-size: 11px;
   }
 }
+.secret-door {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 22px;
+  max-width: calc(100vw - 32px);
+  border: 1px solid #c8dae7;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 12px 45px #253e5425;
+}
+.secret-door-icon {
+  color: #7196b2;
+  background: #edf5fb;
+  border-radius: 10px;
+  padding: 10px;
+  display: grid;
+  place-items: center;
+}
+.secret-door strong {
+  font-family: "Nunito", sans-serif;
+  font-size: 14px;
+}
+.secret-door p {
+  font-size: 10px;
+  color: #7c92a4;
+  margin-top: 6px;
+  line-height: 1.8;
+}
+.secret-door a {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 12px;
+  color: #386c96;
+  font-weight: 600;
+  margin-top: 13px;
+}
+.secret-door > button {
+  border: 0;
+  background: none;
+  color: #8da4b5;
+  padding: 0;
+}
+@media (max-width: 500px) {
+  .secret-door {
+    right: 16px;
+    bottom: 16px;
+    padding: 17px;
+    gap: 10px;
+  }
+  .secret-door-icon {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

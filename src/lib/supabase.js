@@ -33,3 +33,18 @@ export const supabase = validConfig()
       },
     })
   : null;
+
+// Admin credentials and sessions are kept in memory, separate from the survey.
+// Refreshing/closing the page discards the session; never store passwords or keys.
+export function createAdminClient() {
+  return validConfig()
+    ? createClient(url, key, {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: true,
+          detectSessionInUrl: false,
+          storageKey: "hews-admin-memory-session",
+        },
+      })
+    : null;
+}

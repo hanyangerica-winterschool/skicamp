@@ -20,6 +20,7 @@ import {
   Utensils,
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
+import SecretDoor from "./components/SecretDoor.jsx";
 import {
   EMPTY_FORM,
   fields,
@@ -640,6 +641,7 @@ function App() {
           Made with a little winter magic <Heart size={12} />
         </span>
       </footer>
+      <SecretDoor />
     </>
   );
 }
