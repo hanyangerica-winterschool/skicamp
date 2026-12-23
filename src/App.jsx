@@ -1,13 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowDown,
   ArrowRight,
   Bus,
   CalendarDays,
   Check,
   CheckCircle2,
-  Clock3,
-  Heart,
   Info,
   LoaderCircle,
   LockKeyhole,
@@ -16,7 +13,6 @@ import {
   ShieldCheck,
   Shirt,
   Snowflake,
-  Sparkles,
   Utensils,
 } from "lucide-react";
 import { supabase } from "./lib/supabase";
@@ -185,45 +181,15 @@ function App() {
       <main id="top" className="page-shell">
         <section className="hero" aria-labelledby="page-title">
           <div className="hero-copy">
-            <div className="eyebrow">
-              <span className="little-dot" /> 2026 HEWS{" "}
-              <span className="eyebrow-divider">/</span> WINTER ADVENTURES
-            </div>
-            <p className="hero-kicker">A little snow. A lot of memories.</p>
+            <div className="eyebrow">2026 HEWS · WINTER SCHOOL</div>
             <h1 id="page-title">
-              Let’s hit the{" "}
-              <span>
-                slopes!
-                <svg viewBox="0 0 250 16" aria-hidden="true">
-                  <path d="M3 10Q115-4 247 9M40 15Q145 3 221 13" />
-                </svg>
-              </span>
+              Let’s hit the <span>slopes!</span>
             </h1>
             <p className="hero-title">
               Ski Camp Survey <span>·</span> <Chinese>滑雪营问卷调查</Chinese>
             </p>
-            <p className="hero-description">
-              A snowy day, new friends, and a little adventure.
-              <br />
-              Tell us about yourself — we’ll take care of the rest.
-            </p>
-            <Chinese className="hero-description-zh">
-              在雪地里结识新朋友，开启冬日冒险。
-              <br />
-              告诉我们您的基本信息，一起准备出发吧！
-            </Chinese>
-            <a href="#survey" className="hero-link">
-              Let’s get ready <Chinese>准备出发</Chinese>
-              <ArrowDown size={16} />
-            </a>
           </div>
           <div className="hero-art">
-            <span className="art-spark spark-one" aria-hidden="true">
-              ✳
-            </span>
-            <span className="art-spark spark-two" aria-hidden="true">
-              ✧
-            </span>
             <div className="mascot-frame">
               <img
                 src={`${import.meta.env.BASE_URL}images/mascot.png`}
@@ -232,12 +198,6 @@ function App() {
                 height="576"
               />
             </div>
-            <div className="art-note">
-              <Heart size={14} /> See you in the snow!
-              <Chinese>雪场见！</Chinese>
-            </div>
-            <span className="snow-dot snow-dot-one" aria-hidden="true" />
-            <span className="snow-dot snow-dot-two" aria-hidden="true" />
           </div>
         </section>
 
@@ -251,7 +211,7 @@ function App() {
             </span>
             <div>
               <small>
-                MARK YOUR CALENDAR <Chinese>活动日期</Chinese>
+                Date <Chinese>日期</Chinese>
               </small>
               <strong>
                 January 23, 2027 <span>Sat</span>
@@ -265,7 +225,7 @@ function App() {
             </span>
             <div>
               <small>
-                OUR SNOWY DESTINATION <Chinese>活动地点</Chinese>
+                Location <Chinese>地点</Chinese>
               </small>
               <strong>Phoenix Park</strong>
               <Chinese>凤凰滑雪场 · 휘닉스파크</Chinese>
@@ -277,7 +237,7 @@ function App() {
             </span>
             <div>
               <small>
-                LEARN & ENJOY <Chinese>滑雪课程</Chinese>
+                Lessons <Chinese>课程</Chinese>
               </small>
               <strong>4 hours of ski lessons</strong>
               <Chinese>上午 2 小时 + 下午 2 小时</Chinese>
@@ -327,26 +287,11 @@ function App() {
             ) : (
               <>
                 <div className="card-heading">
-                  <span className="section-icon">
-                    <Snowflake size={22} />
-                  </span>
                   <div>
-                    <h2 id="survey-heading">A little about you</h2>
-                    <Chinese>出发之前，先认识一下您</Chinese>
+                    <h2 id="survey-heading">Your information</h2>
+                    <Chinese>您的基本信息</Chinese>
                   </div>
-                  <span className="time-tag">
-                    <Clock3 size={13} /> ~2 min<Chinese>约2分钟</Chinese>
-                  </span>
                 </div>
-                <p className="intro">
-                  Dear students, please complete this survey to help us prepare
-                  a safe and enjoyable ski camp for the Hanyang ERICA Winter
-                  School. Your answers will be kept confidential.
-                </p>
-                <Chinese className="intro-zh">
-                  亲爱的同学，请填写本问卷，帮助我们为您安排安全、愉快的汉阳
-                  ERICA 冬季学校滑雪营。您填写的所有信息将予以保密。
-                </Chinese>
                 <div className="form-progress">
                   <span>
                     <span className="required">*</span> Required fields{" "}
@@ -391,10 +336,9 @@ function App() {
                       Your information / 您的信息
                     </legend>
                     <div className="fields-grid">
-                      {fields.map((field, index) => (
+                      {fields.map((field) => (
                         <div className="field" key={field.name}>
                           <label htmlFor={field.name}>
-                            <span className="field-number">0{index + 1}</span>
                             <span>
                               {field.label} <span className="required">*</span>
                               <Chinese>{field.zh}</Chinese>
@@ -434,7 +378,6 @@ function App() {
                       }
                     >
                       <legend>
-                        <span className="field-number">05</span>
                         <span>
                           What’s your ski level?{" "}
                           <span className="required">*</span>
@@ -442,11 +385,7 @@ function App() {
                         </span>
                       </legend>
                       <p id="level-help" className="level-help">
-                        Every adventure starts somewhere. Pick the one that
-                        feels like you.
-                        <Chinese>
-                          每一次冒险都有起点，请选择最符合您情况的一项。
-                        </Chinese>
+                        Select one level. <Chinese>请选择一项。</Chinese>
                       </p>
                       <div className="level-options">
                         {levels.map((level) => (
@@ -463,12 +402,6 @@ function App() {
                               required
                               aria-invalid={Boolean(errors.skiLevel)}
                             />
-                            <span
-                              className={`level-symbol ${level.value}`}
-                              aria-hidden="true"
-                            >
-                              {level.symbol}
-                            </span>
                             <span className="radio-mark" aria-hidden="true">
                               {values.skiLevel === level.value && (
                                 <Check size={12} />
@@ -561,17 +494,8 @@ function App() {
               aria-labelledby="schedule-heading"
             >
               <div className="schedule-heading">
-                <span className="eyebrow">ONE DAY, MANY MEMORIES</span>
-                <h2 id="schedule-heading">
-                  Your day in the snow <Snowflake size={20} />
-                </h2>
+                <h2 id="schedule-heading">Camp schedule</h2>
                 <Chinese>滑雪营当日行程</Chinese>
-              </div>
-              <div className="schedule-date">
-                <CalendarDays size={16} />
-                <span>
-                  JAN 23, 2027 · SAT<Chinese>2027年1月23日 · 星期六</Chinese>
-                </span>
               </div>
               <ol className="timeline">
                 {schedule.map(({ time, title, zh, icon: Icon, lesson }) => (
@@ -583,62 +507,18 @@ function App() {
                       <time>{time}</time>
                       <h3>{title}</h3>
                       <Chinese>{zh}</Chinese>
-                      {lesson && (
-                        <span className="lesson-tag">
-                          2-hour lesson <Chinese>2小时课程</Chinese>
-                        </span>
-                      )}
                     </div>
                   </li>
                 ))}
               </ol>
-              <div className="lesson-total">
-                <MountainSnow size={26} />
-                <span>
-                  <strong>A little practice, a lot of fun.</strong>
-                  <Chinese>共4小时滑雪课程，快乐学习！</Chinese>
-                </span>
-              </div>
             </section>
-            <section className="packing-card">
-              <div className="packing-title">
-                <Sparkles size={20} />
-                <h3>
-                  A warm little reminder<Chinese>温馨小提醒</Chinese>
-                </h3>
-              </div>
-              <p>
-                Bring warm layers, gloves, and your best winter spirit. See you
-                on the slopes!
-              </p>
-              <Chinese>记得带上保暖衣物、手套和好心情。我们雪场见！</Chinese>
-              <span className="packing-heart" aria-hidden="true">
-                ♡
-              </span>
-            </section>
-            <p className="sidebar-note">
-              Made for a winter to remember.
-              <Chinese>一起创造难忘的冬日回忆。</Chinese>
-              <span aria-hidden="true">✧ &nbsp; ❄ &nbsp; ✧</span>
-            </p>
           </aside>
-        </div>
-        <div className="bottom-note">
-          <Snowflake size={18} />
-          <span>
-            New friends. Fresh snow. Your winter story.
-            <Chinese>新朋友，初雪，属于您的冬日故事。</Chinese>
-          </span>
-          <Snowflake size={18} />
         </div>
       </main>
       <footer>
         <span>
           HANYANG UNIVERSITY ERICA <span className="footer-divider">/</span>{" "}
           2026 WINTER SCHOOL
-        </span>
-        <span>
-          Made with a little winter magic <Heart size={12} />
         </span>
       </footer>
       <SecretDoor />
