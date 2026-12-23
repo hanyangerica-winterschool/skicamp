@@ -69,3 +69,35 @@ E2E 테스트는 Playwright Chromium을 사용합니다. 이미 설치된 Chromi
 - `.env.example`: 환경변수 템플릿
 
 글꼴은 Google Fonts에서 가져오며 네트워크가 없어도 시스템 대체 글꼴로 표시됩니다. 캐릭터 이미지는 외부 링크 없이 프로젝트에서 직접 제공합니다.
+
+## GitHub Pages 배포
+
+배포 워크플로는 `.github/workflows/deploy.yml`입니다. `main`에 push하면 테스트 → Vite 빌드 → GitHub Pages 배포를 자동 실행합니다.
+
+1. 저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 설정합니다.
+2. **Settings → Secrets and variables → Actions → Secrets → New repository secret**에서 아래 두 개를 추가합니다. 로컬 `.env`의 값은 GitHub로 자동 전달되지 않습니다.
+
+   | Name | Secret 값 |
+   | --- | --- |
+   | `VITE_SUPABASE_URL` | Supabase 프로젝트 URL (`https://…supabase.co`) |
+   | `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key (`sb_publishable_…`) |
+
+   이 배포 워크플로는 publishable key를 사용합니다. 로컬에서 legacy anon key를 사용 중이라면 Supabase Dashboard의 API Keys에서 publishable key를 복사하세요. secret / service_role 키는 사용하지 않습니다. GitHub Secret으로 등록해도 `VITE_` 값은 빌드된 웹사이트에 포함되므로 DB의 RLS 정책이 적용되어 있어야 합니다.
+
+3. 아직 실행하지 않았다면 Supabase SQL Editor에서 `supabase/schema.sql`을 실행합니다.
+4. 변경 파일을 커밋하고 `main`으로 push합니다. `.env`는 커밋하지 않습니다.
+
+   ```bash
+   git add .github/workflows/deploy.yml vite.config.js src/App.jsx index.html README.md
+   git commit -m "Configure GitHub Pages deployment"
+   git push origin main
+   ```
+
+5. 저장소 **Actions → Deploy ski camp to GitHub Pages**에서 build와 deploy가 모두 초록색인지 확인합니다.
+6. 배포 완료 후 `https://hanyangerica-winterschool.github.io/skicamp/`를 엽니다. 실제 설문 제출 후 Supabase Table Editor에서 저장 결과를 확인합니다.
+
+환경변수를 나중에 변경했다면 **Actions → Deploy ski camp to GitHub Pages → Run workflow → main → Run workflow**로 다시 빌드·배포합니다.
+
+배포 빌드의 `VITE_BASE_PATH`는 `/skicamp/`, 로컬 기본 경로는 `/`입니다. 커스텀 도메인으로 이전하면 워크플로의 `VITE_BASE_PATH`를 `/`로 바꾸세요. 이미지와 favicon도 이 경로를 따릅니다.
+
+공식 안내: [Vite의 GitHub Pages 배포](https://vite.dev/guide/static-deploy.html#github-pages).

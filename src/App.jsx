@@ -225,7 +225,7 @@ function App() {
             </span>
             <div className="mascot-frame">
               <img
-                src="/images/mascot.png"
+                src={`${import.meta.env.BASE_URL}images/mascot.png`}
                 alt="Hanyang’s blue-maned lion in a Santa hat, riding a sleigh with a little reindeer friend / 戴着圣诞帽的汉阳蓝鬃狮子和小伙伴一起乘坐雪橇"
                 width="576"
                 height="576"
