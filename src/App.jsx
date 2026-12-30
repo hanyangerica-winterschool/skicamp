@@ -350,12 +350,6 @@ function App() {
                               <Chinese>{field.zh}</Chinese>
                             </span>
                           </label>
-                          {field.help && (
-                            <p className="field-help" id={`${field.name}-help`}>
-                              {field.help}
-                              <Chinese>{field.helpZh}</Chinese>
-                            </p>
-                          )}
                           <input
                             id={field.name}
                             name={field.name}
@@ -370,10 +364,9 @@ function App() {
                             required
                             aria-invalid={Boolean(errors[field.name])}
                             aria-describedby={
-                              [
-                                field.help && `${field.name}-help`,
-                                errors[field.name] && `${field.name}-error`,
-                              ].filter(Boolean).join(" ") || undefined
+                              errors[field.name]
+                                ? `${field.name}-error`
+                                : undefined
                             }
                           />
                           <ErrorText
