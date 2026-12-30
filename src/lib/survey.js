@@ -21,6 +21,8 @@ export const fields = [
     name: "email",
     label: "Email address",
     zh: "邮箱",
+    help: "Please enter the email address you used when registering.",
+    helpZh: "请填写报名时使用的邮箱地址。",
     placeholder: "you@example.com",
     type: "email",
     autoComplete: "email",

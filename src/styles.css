@@ -391,6 +391,15 @@ footer {
 .field input[aria-invalid="true"] {
   border-color: #b95060;
 }
+.field-help {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+.field-help .zh {
+  font-size: 13px;
+}
 .field-error {
   color: #a23749;
   font-size: 13px;

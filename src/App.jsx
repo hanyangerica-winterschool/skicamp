@@ -27,6 +27,12 @@ import {
 
 const schedule = [
   {
+    time: "06:00",
+    title: "Departure from the dormitory",
+    zh: "从宿舍出发",
+    icon: Bus,
+  },
+  {
     time: "08:30 – 10:00",
     title: "Arrival & gear rental",
     zh: "抵达雪场 · 租借雪服及装备",
@@ -344,6 +350,12 @@ function App() {
                               <Chinese>{field.zh}</Chinese>
                             </span>
                           </label>
+                          {field.help && (
+                            <p className="field-help" id={`${field.name}-help`}>
+                              {field.help}
+                              <Chinese>{field.helpZh}</Chinese>
+                            </p>
+                          )}
                           <input
                             id={field.name}
                             name={field.name}
@@ -358,9 +370,10 @@ function App() {
                             required
                             aria-invalid={Boolean(errors[field.name])}
                             aria-describedby={
-                              errors[field.name]
-                                ? `${field.name}-error`
-                                : undefined
+                              [
+                                field.help && `${field.name}-help`,
+                                errors[field.name] && `${field.name}-error`,
+                              ].filter(Boolean).join(" ") || undefined
                             }
                           />
                           <ErrorText
